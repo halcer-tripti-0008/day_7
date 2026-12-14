@@ -1,0 +1,83 @@
+{
+  "category_counts": {
+    "Account": 3,
+    "Billing": 4,
+    "General": 1,
+    "Technical": 3
+  },
+  "correlations": {},
+  "mean_resolution_by_category": {
+    "Account": 11.0,
+    "Billing": 72.0,
+    "Technical": 6.5
+  },
+  "median_resolution_by_category": {
+    "Account": 11.0,
+    "Billing": 72.0,
+    "Technical": 6.5
+  },
+  "missing_rates": {
+    "category": 0.0,
+    "created_at": 0.0909,
+    "customer": 0.0909,
+    "priority": 0.0909,
+    "resolution_hours": 0.6364,
+    "resolved_at": 0.5455,
+    "status": 0.0,
+    "subject": 0.0,
+    "ticket_id": 0.0
+  },
+  "outliers": [
+    {
+      "column": "resolution_hours",
+      "count": 0,
+      "indices": [],
+      "lower_bound": -65.3125,
+      "method": "iqr",
+      "note": "IQR fences with k=1.5: lower=-65.3125, upper=135.1875; n=4 observations",
+      "upper_bound": 135.1875,
+      "values": []
+    }
+  ],
+  "paired_rating_resolution_count": 0,
+  "priority_counts": {
+    "high": 3,
+    "low": 4,
+    "medium": 2,
+    "urgent": 1
+  },
+  "rating": {
+    "count": 0,
+    "counts": {},
+    "max": null,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "std": null
+  },
+  "resolution": {
+    "count": 4,
+    "max": 96.0,
+    "mean": 40.375,
+    "median": 29.5,
+    "min": 6.5,
+    "q1": 9.875,
+    "q3": 60.0,
+    "std": 41.4837
+  },
+  "resolution_count_by_category": {
+    "Account": 1,
+    "Billing": 2,
+    "Technical": 1
+  },
+  "resolved_tickets": 6,
+  "status_counts": {
+    "closed": 1,
+    "in_progress": 1,
+    "open": 4,
+    "resolved": 5
+  },
+  "status_missing": 0,
+  "total_tickets": 11,
+  "unresolved_tickets": 5
+}

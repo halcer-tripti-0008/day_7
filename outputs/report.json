@@ -1,0 +1,445 @@
+{
+  "figures": [
+    {
+      "caption": "Bar chart of ticket counts per category (n=8 tickets with a category). The largest bar is Billing with 4 tickets. At this sample size a one-ticket difference should not be read as a real ranking.",
+      "name": "category_counts",
+      "path": "figures/category_counts.png",
+      "title": "Ticket count by category"
+    },
+    {
+      "caption": "Bar chart of ticket counts per recorded priority (n=7 tickets with a valid priority). Low or medium priority accounts for 5 of 7. Priority is a label applied by staff, not an independent measure of business impact.",
+      "name": "priority_counts",
+      "path": "figures/priority_counts.png",
+      "title": "Ticket count by priority"
+    },
+    {
+      "caption": "Bar chart of ticket counts per status (n=8 tickets with a valid status). 6 tickets are resolved or closed. This is a snapshot, not a trend over time.",
+      "name": "status_counts",
+      "path": "figures/status_counts.png",
+      "title": "Ticket count by status"
+    },
+    {
+      "caption": "Histogram of resolution time for n=6 tickets with a value; the dashed line is the median (4.25 h) and the longest value is 30.00 h. The distribution is right-skewed, so the mean is sensitive to a few long tickets and the linear hours scale compresses short resolutions.",
+      "name": "resolution_histogram",
+      "path": "figures/resolution_histogram.png",
+      "title": "Distribution of resolution time"
+    },
+    {
+      "caption": "Box plot with every ticket overlaid (n=6 resolved tickets). Group sizes: Billing=4, Technical=1, Account=1. With one to four values per group the box is only a rough visual summary; points are shown so no one reads a box as a precise distribution.",
+      "name": "resolution_by_category_box",
+      "path": "figures/resolution_by_category_box.png",
+      "title": "Resolution time by category"
+    },
+    {
+      "caption": "Scatter plot of the 4 tickets that have both a rating and a resolution time. Each dot is one ticket. A visible pattern is an association in this sample only; it is not evidence that changing resolution time would change a customer's rating.",
+      "name": "rating_vs_resolution_scatter",
+      "path": "figures/rating_vs_resolution_scatter.png",
+      "title": "Customer rating vs resolution time (association)"
+    },
+    {
+      "caption": "Missingness map for 8 rows and 8 columns: 9 of 64 cells are missing. Dark cells are missing values; they are retained and not imputed. A blank resolution field can reflect an open ticket rather than a recording error, so missingness may contain workflow information.",
+      "name": "missingness_matrix",
+      "path": "figures/missingness_matrix.png",
+      "title": "Missing value map by ticket and column"
+    },
+    {
+      "caption": "Pearson correlation for pairwise-complete observations across 2 numeric fields (1 field pair). Values near +1 or -1 indicate a linear association; with few complete pairs the estimate is unstable, and association is not evidence that changing one field would change another.",
+      "name": "correlation_heatmap",
+      "path": "figures/correlation_heatmap.png",
+      "title": "Correlation between numeric fields"
+    }
+  ],
+  "findings": [
+    {
+      "caveat": "The sample is small; a one-ticket difference is within ordinary sampling variation and the dataset may not represent all time periods.",
+      "chart": "category_counts",
+      "evidence": "Category counts: Billing=4, Account=2, Technical=2 (n=8 tickets with a category).",
+      "statement": "Billing is the largest category with 4 of 8 categorised tickets (50%). Account is next with 2 tickets (25%).",
+      "title": "Ticket volume is concentrated in a few categories"
+    },
+    {
+      "caveat": "Priority is a staff-applied label rather than an independent measure of business impact, and invalid labels were excluded as missing.",
+      "chart": "priority_counts",
+      "evidence": "Priority counts: low=3, medium=2, high=1, urgent=1 (n=7).",
+      "statement": "Low or medium priority accounts for 5 of 7 tickets with a valid priority (71%); 1 is urgent (14%).",
+      "title": "Low and medium priorities dominate the queue"
+    },
+    {
+      "caveat": "Status is a snapshot at extraction time; a single file cannot show whether the queue is improving or worsening.",
+      "chart": "status_counts",
+      "evidence": "Status counts: closed=1, open=2, resolved=5 (n=8).",
+      "statement": "6 of 8 tickets with a valid status are resolved or closed (75%), while 2 are open or in progress (25%).",
+      "title": "Most recorded tickets are finished"
+    },
+    {
+      "caveat": "Only 6 of 8 tickets have a resolution value, and the mean is sensitive to the longest case, so the median is the safer summary.",
+      "chart": "resolution_histogram",
+      "evidence": "Resolution hours: n=6, mean=8.92, median=4.25, min=1.00, max=30.00; IQR outliers=1 (30.00 h).",
+      "statement": "Resolution time has a mean of 8.92 h and a median of 4.25 h; the longest resolved ticket took 30.00 h, about 7.1 times the median.",
+      "title": "Resolution time is right-skewed"
+    },
+    {
+      "caveat": "Groups contain only one to four resolved tickets, so this ordering is descriptive and could change with more data; it is an association, not evidence that changing category would change resolution time.",
+      "chart": "resolution_by_category_box",
+      "evidence": "Mean resolution hours by category: Account=2.00 (n=1), Billing=9.88 (n=4), Technical=12.00 (n=1).",
+      "statement": "The highest mean resolution time is Technical at 12.00 h, and the lowest is Account at 2.00 h.",
+      "title": "Category averages differ, but groups are small"
+    },
+    {
+      "caveat": "Missing values were retained and never imputed; for resolution time, a blank often describes an open ticket, so missingness itself may carry workflow information.",
+      "chart": "missingness_matrix",
+      "evidence": "Missing counts: priority=1, resolution_time_hours=2, customer_rating=4, resolution_hours=2 (n=8 rows).",
+      "statement": "customer_rating is the most incomplete profiled field, missing in 4 of 8 rows (50%).",
+      "title": "Missingness is concentrated in a few fields"
+    },
+    {
+      "caveat": "Only 4 of 8 tickets have a rating, so the average is unstable and may not represent unrated customers.",
+      "chart": "rating_vs_resolution_scatter",
+      "evidence": "Ratings: n=4, mean=3.50, median=3.50, min=2.00, max=5.00; counts=2=1, 3=1, 4=1, 5=1.",
+      "statement": "Among 4 rated tickets, the mean rating is 3.50 and 2 (50%) are rated 4 or 5.",
+      "title": "Ratings are positive but cover few tickets"
+    },
+    {
+      "caveat": "An estimate from 4 pairs is unstable, and other factors are uncontrolled. The pattern describes co-occurrence only: it is not evidence that changing resolution time would change ratings.",
+      "chart": "rating_vs_resolution_scatter",
+      "evidence": "Pearson r(customer_rating, resolution_hours)=-0.09 over 4 complete pairs.",
+      "statement": "Customer rating and resolution time have a weak negative Pearson correlation of -0.09 across 4 tickets with both values.",
+      "title": "Rating-resolution association is weak in this sample"
+    },
+    {
+      "caveat": "An outlier is a value far from the rest of this sample, not proof of a data-entry error; with a small sample the fences themselves are sensitive to individual tickets.",
+      "chart": "resolution_histogram",
+      "evidence": "IQR fences with k=1.5: lower=-9.9375, upper=22.5625; n=6 observations; flagged=1 at values 30.00.",
+      "statement": "The 1.5xIQR rule flags 1 resolution time as unusual: 30.00 h.",
+      "title": "Outlier check on resolution time"
+    },
+    {
+      "caveat": "Exclusions and coercions change the analysed sample; the raw file is preserved so every step can be rerun and checked.",
+      "chart": "missingness_matrix",
+      "evidence": "Quality report: rows=8, rejected=1, duplicate_rows=0, duplicate_ticket_ids=0, issues=priority: invalid value (allowed: low, medium, high, urgent)=1; customer_rating: outside the 1-5 range=1.",
+      "statement": "The analysis covers 8 tickets and excludes 1 structurally malformed row; 2 values required coercion or exclusion as missing.",
+      "title": "Data quality limits the strength of the conclusions"
+    }
+  ],
+  "limitations": [
+    "Sample size is 8 analysed tickets; descriptive summaries and charts are sensitive to individual cases.",
+    "Missing values are retained and are not imputed; invalid values are converted to missing and counted in the quality report.",
+    "1 structurally malformed row were excluded before analysis.",
+    "The dataset is a single snapshot, so no trend, seasonality or before/after comparison is established.",
+    "Charts and correlation describe association. Correlation is not causation, and no controlled comparison or intervention was performed.",
+    "The ticket sample may not represent other time periods, teams or customer populations."
+  ],
+  "profile": {
+    "categorical_columns": [
+      "ticket_id",
+      "category",
+      "priority",
+      "description",
+      "status"
+    ],
+    "column_profiles": {
+      "category": {
+        "dtype": "string",
+        "is_constant": false,
+        "maximum": null,
+        "mean": null,
+        "median": null,
+        "minimum": null,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "name": "category",
+        "non_null": 8,
+        "q1": null,
+        "q3": null,
+        "std": null,
+        "top_count": 4,
+        "top_value": "Billing",
+        "unique": 3
+      },
+      "customer_rating": {
+        "dtype": "Int64",
+        "is_constant": false,
+        "maximum": 5.0,
+        "mean": 3.5,
+        "median": 3.5,
+        "minimum": 2.0,
+        "missing": 4,
+        "missing_pct": 50.0,
+        "name": "customer_rating",
+        "non_null": 4,
+        "q1": 2.75,
+        "q3": 4.25,
+        "std": 1.291,
+        "top_count": 1,
+        "top_value": "4",
+        "unique": 4
+      },
+      "description": {
+        "dtype": "string",
+        "is_constant": false,
+        "maximum": null,
+        "mean": null,
+        "median": null,
+        "minimum": null,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "name": "description",
+        "non_null": 8,
+        "q1": null,
+        "q3": null,
+        "std": null,
+        "top_count": 1,
+        "top_value": "Charged twice",
+        "unique": 8
+      },
+      "priority": {
+        "dtype": "string",
+        "is_constant": false,
+        "maximum": null,
+        "mean": null,
+        "median": null,
+        "minimum": null,
+        "missing": 1,
+        "missing_pct": 12.5,
+        "name": "priority",
+        "non_null": 7,
+        "q1": null,
+        "q3": null,
+        "std": null,
+        "top_count": 3,
+        "top_value": "low",
+        "unique": 4
+      },
+      "resolution_hours": {
+        "dtype": "float64",
+        "is_constant": false,
+        "maximum": 30.0,
+        "mean": 8.9167,
+        "median": 4.25,
+        "minimum": 1.0,
+        "missing": 2,
+        "missing_pct": 25.0,
+        "name": "resolution_hours",
+        "non_null": 6,
+        "q1": 2.25,
+        "q3": 10.375,
+        "std": 11.0563,
+        "top_count": 1,
+        "top_value": "5.5",
+        "unique": 6
+      },
+      "resolution_time_hours": {
+        "dtype": "float64",
+        "is_constant": false,
+        "maximum": 30.0,
+        "mean": 8.9167,
+        "median": 4.25,
+        "minimum": 1.0,
+        "missing": 2,
+        "missing_pct": 25.0,
+        "name": "resolution_time_hours",
+        "non_null": 6,
+        "q1": 2.25,
+        "q3": 10.375,
+        "std": 11.0563,
+        "top_count": 1,
+        "top_value": "5.5",
+        "unique": 6
+      },
+      "status": {
+        "dtype": "string",
+        "is_constant": false,
+        "maximum": null,
+        "mean": null,
+        "median": null,
+        "minimum": null,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "name": "status",
+        "non_null": 8,
+        "q1": null,
+        "q3": null,
+        "std": null,
+        "top_count": 5,
+        "top_value": "resolved",
+        "unique": 3
+      },
+      "ticket_id": {
+        "dtype": "string",
+        "is_constant": false,
+        "maximum": null,
+        "mean": null,
+        "median": null,
+        "minimum": null,
+        "missing": 0,
+        "missing_pct": 0.0,
+        "name": "ticket_id",
+        "non_null": 8,
+        "q1": null,
+        "q3": null,
+        "std": null,
+        "top_count": 1,
+        "top_value": "D001",
+        "unique": 8
+      }
+    },
+    "columns": [
+      "ticket_id",
+      "category",
+      "priority",
+      "description",
+      "resolution_time_hours",
+      "customer_rating",
+      "status",
+      "resolution_hours"
+    ],
+    "constant_columns": [],
+    "duplicate_rows": 0,
+    "duplicate_ticket_ids": 0,
+    "high_cardinality_columns": [
+      "ticket_id",
+      "description"
+    ],
+    "memory_bytes": 2564,
+    "missing_cells": 9,
+    "numeric_columns": [
+      "resolution_time_hours",
+      "customer_rating",
+      "resolution_hours"
+    ],
+    "rows": 8
+  },
+  "quality": {
+    "duplicate_rows": 0,
+    "duplicate_ticket_ids": 0,
+    "issues": [
+      {
+        "column": "priority",
+        "count": 1,
+        "examples": [
+          "critical"
+        ],
+        "issue": "invalid value (allowed: low, medium, high, urgent)"
+      },
+      {
+        "column": "customer_rating",
+        "count": 1,
+        "examples": [
+          "9"
+        ],
+        "issue": "outside the 1-5 range"
+      }
+    ],
+    "rejected_rows": 1,
+    "rows": 8
+  },
+  "rows": {
+    "analysed": 8,
+    "loaded": 9,
+    "rejected": 1
+  },
+  "schema": "day01",
+  "source": "data/day01_tickets.csv",
+  "statistics": {
+    "category_counts": {
+      "Account": 2,
+      "Billing": 4,
+      "Technical": 2
+    },
+    "correlations": {
+      "customer_rating": {
+        "customer_rating": 1.0,
+        "resolution_hours": -0.0909
+      },
+      "resolution_hours": {
+        "customer_rating": -0.0909,
+        "resolution_hours": 1.0
+      }
+    },
+    "mean_resolution_by_category": {
+      "Account": 2.0,
+      "Billing": 9.875,
+      "Technical": 12.0
+    },
+    "median_resolution_by_category": {
+      "Account": 2.0,
+      "Billing": 4.25,
+      "Technical": 12.0
+    },
+    "missing_rates": {
+      "category": 0.0,
+      "customer_rating": 0.5,
+      "description": 0.0,
+      "priority": 0.125,
+      "resolution_hours": 0.25,
+      "resolution_time_hours": 0.25,
+      "status": 0.0,
+      "ticket_id": 0.0
+    },
+    "outliers": [
+      {
+        "column": "resolution_hours",
+        "count": 1,
+        "indices": [
+          4
+        ],
+        "lower_bound": -9.9375,
+        "method": "iqr",
+        "note": "IQR fences with k=1.5: lower=-9.9375, upper=22.5625; n=6 observations",
+        "upper_bound": 22.5625,
+        "values": [
+          30.0
+        ]
+      }
+    ],
+    "paired_rating_resolution_count": 4,
+    "priority_counts": {
+      "high": 1,
+      "low": 3,
+      "medium": 2,
+      "urgent": 1
+    },
+    "rating": {
+      "count": 4,
+      "counts": {
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "max": 5.0,
+      "mean": 3.5,
+      "median": 3.5,
+      "min": 2.0,
+      "std": 1.291
+    },
+    "resolution": {
+      "count": 6,
+      "max": 30.0,
+      "mean": 8.9167,
+      "median": 4.25,
+      "min": 1.0,
+      "q1": 2.25,
+      "q3": 10.375,
+      "std": 11.0563
+    },
+    "resolution_count_by_category": {
+      "Account": 1,
+      "Billing": 4,
+      "Technical": 1
+    },
+    "resolved_tickets": 6,
+    "status_counts": {
+      "closed": 1,
+      "open": 2,
+      "resolved": 5
+    },
+    "status_missing": 0,
+    "total_tickets": 8,
+    "unresolved_tickets": 2
+  },
+  "tool": {
+    "name": "ticket-eda",
+    "version": "0.1.0"
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "caveat": "The sample is small; a one-ticket difference is within ordinary sampling variation and the dataset may not represent all time periods.",
+    "chart": "category_counts",
+    "evidence": "Category counts: Billing=4, Account=2, Technical=2 (n=8 tickets with a category).",
+    "statement": "Billing is the largest category with 4 of 8 categorised tickets (50%). Account is next with 2 tickets (25%).",
+    "title": "Ticket volume is concentrated in a few categories"
+  },
+  {
+    "caveat": "Priority is a staff-applied label rather than an independent measure of business impact, and invalid labels were excluded as missing.",
+    "chart": "priority_counts",
+    "evidence": "Priority counts: low=3, medium=2, high=1, urgent=1 (n=7).",
+    "statement": "Low or medium priority accounts for 5 of 7 tickets with a valid priority (71%); 1 is urgent (14%).",
+    "title": "Low and medium priorities dominate the queue"
+  },
+  {
+    "caveat": "Status is a snapshot at extraction time; a single file cannot show whether the queue is improving or worsening.",
+    "chart": "status_counts",
+    "evidence": "Status counts: closed=1, open=2, resolved=5 (n=8).",
+    "statement": "6 of 8 tickets with a valid status are resolved or closed (75%), while 2 are open or in progress (25%).",
+    "title": "Most recorded tickets are finished"
+  },
+  {
+    "caveat": "Only 6 of 8 tickets have a resolution value, and the mean is sensitive to the longest case, so the median is the safer summary.",
+    "chart": "resolution_histogram",
+    "evidence": "Resolution hours: n=6, mean=8.92, median=4.25, min=1.00, max=30.00; IQR outliers=1 (30.00 h).",
+    "statement": "Resolution time has a mean of 8.92 h and a median of 4.25 h; the longest resolved ticket took 30.00 h, about 7.1 times the median.",
+    "title": "Resolution time is right-skewed"
+  },
+  {
+    "caveat": "Groups contain only one to four resolved tickets, so this ordering is descriptive and could change with more data; it is an association, not evidence that changing category would change resolution time.",
+    "chart": "resolution_by_category_box",
+    "evidence": "Mean resolution hours by category: Account=2.00 (n=1), Billing=9.88 (n=4), Technical=12.00 (n=1).",
+    "statement": "The highest mean resolution time is Technical at 12.00 h, and the lowest is Account at 2.00 h.",
+    "title": "Category averages differ, but groups are small"
+  },
+  {
+    "caveat": "Missing values were retained and never imputed; for resolution time, a blank often describes an open ticket, so missingness itself may carry workflow information.",
+    "chart": "missingness_matrix",
+    "evidence": "Missing counts: priority=1, resolution_time_hours=2, customer_rating=4, resolution_hours=2 (n=8 rows).",
+    "statement": "customer_rating is the most incomplete profiled field, missing in 4 of 8 rows (50%).",
+    "title": "Missingness is concentrated in a few fields"
+  },
+  {
+    "caveat": "Only 4 of 8 tickets have a rating, so the average is unstable and may not represent unrated customers.",
+    "chart": "rating_vs_resolution_scatter",
+    "evidence": "Ratings: n=4, mean=3.50, median=3.50, min=2.00, max=5.00; counts=2=1, 3=1, 4=1, 5=1.",
+    "statement": "Among 4 rated tickets, the mean rating is 3.50 and 2 (50%) are rated 4 or 5.",
+    "title": "Ratings are positive but cover few tickets"
+  },
+  {
+    "caveat": "An estimate from 4 pairs is unstable, and other factors are uncontrolled. The pattern describes co-occurrence only: it is not evidence that changing resolution time would change ratings.",
+    "chart": "rating_vs_resolution_scatter",
+    "evidence": "Pearson r(customer_rating, resolution_hours)=-0.09 over 4 complete pairs.",
+    "statement": "Customer rating and resolution time have a weak negative Pearson correlation of -0.09 across 4 tickets with both values.",
+    "title": "Rating-resolution association is weak in this sample"
+  },
+  {
+    "caveat": "An outlier is a value far from the rest of this sample, not proof of a data-entry error; with a small sample the fences themselves are sensitive to individual tickets.",
+    "chart": "resolution_histogram",
+    "evidence": "IQR fences with k=1.5: lower=-9.9375, upper=22.5625; n=6 observations; flagged=1 at values 30.00.",
+    "statement": "The 1.5xIQR rule flags 1 resolution time as unusual: 30.00 h.",
+    "title": "Outlier check on resolution time"
+  },
+  {
+    "caveat": "Exclusions and coercions change the analysed sample; the raw file is preserved so every step can be rerun and checked.",
+    "chart": "missingness_matrix",
+    "evidence": "Quality report: rows=8, rejected=1, duplicate_rows=0, duplicate_ticket_ids=0, issues=priority: invalid value (allowed: low, medium, high, urgent)=1; customer_rating: outside the 1-5 range=1.",
+    "statement": "The analysis covers 8 tickets and excludes 1 structurally malformed row; 2 values required coercion or exclusion as missing.",
+    "title": "Data quality limits the strength of the conclusions"
+  }
+]

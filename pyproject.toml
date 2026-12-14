@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticket-eda"
+version = "0.1.0"
+description = "Day 07 reproducible exploratory data analysis for support tickets"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ticket-eda = "ticket_eda.cli:main"
+
+[tool.setuptools]
+packages = ["ticket_eda"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "error::FutureWarning",
+    "ignore::DeprecationWarning",
+    "ignore:The set_bad function will be deprecated:PendingDeprecationWarning",
+]

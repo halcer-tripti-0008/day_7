@@ -1,0 +1,9 @@
+=== Day 01 ===
+Analysed 8 ticket(s) from data/day01_tickets.csv (schema: day01).
+Rows loaded: 9; rejected: 1; findings: 10; figures: 8.
+Report written to outputs/report.md.
+
+=== Day 02 ===
+Analysed 11 ticket(s) from data/day02_tickets.csv (schema: day02).
+Rows loaded: 11; rejected: 0; findings: 10; figures: 7.
+Report written to outputs/day02/report.md.
